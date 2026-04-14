@@ -1,0 +1,25 @@
+# .github/workflows/ci-orchestrator.yml
+# Proxy — forwards to the canonical OSS DevOps_Toolkit orchestrator.
+# The CSS org ruleset references this file as the required workflow so that
+# GitHub's org-boundary restriction is satisfied. All logic lives in the OSS repo.
+
+name: CI Orchestrator
+
+on:
+  pull_request:
+  workflow_call:
+    secrets:
+      GH_TOKEN:
+        required: false
+      BHOM_APP_ID:
+        required: false
+      BHOM_APP_PRIVATE_KEY:
+        required: false
+
+jobs:
+  orchestrator:
+    uses: BuroHappoldEngineeringSandbox/DevOps_Toolkit/.github/workflows/ci-orchestrator.yml@main
+    secrets:
+      GH_TOKEN:        ${{ secrets.GH_TOKEN }}
+      BHOM_APP_ID:     ${{ secrets.BHOM_APP_ID }}
+      BHOM_APP_PRIVATE_KEY: ${{ secrets.BHOM_APP_PRIVATE_KEY }}
